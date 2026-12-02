@@ -1,25 +1,39 @@
-import { initializeApp } from "firebase/app"
-import NavBar from "./components/NavBar"
-import AdminHero from "./components/AdminHero"
-const firebaseConfig = {
-  apiKey: "AIzaSyD0LlPdLkdJjG28ot1tQXTLlb56lJinaQo",
-  authDomain: "portfolio-33c8b.firebaseapp.com",
-  projectId: "portfolio-33c8b",
-  storageBucket: "portfolio-33c8b.firebasestorage.app",
-  messagingSenderId: "213264313696",
-  appId: "1:213264313696:web:83f15f1e5ca76276eac205",
-  measurementId: "G-VDDTSNBNL0"
-}
-
+"use client";
+import { useState } from "react";
+import NavBar from "./components/NavBar";
+import AdminHero from "./components/AdminHero";
+import AdminAbout from "./components/AdminAbout";
+import AdminSkills from "./components/AdminSkills";
+import AdminProjects from "./components/AdminProjects";
+import AdminContact from "./components/AdminContact";
 function Admin() {
-  const app = initializeApp(firebaseConfig)
-  console.log(app)
+  
+  const [section, setSection] = useState("home");
+  function navigation(section) {
+    setSection(section);
+  }
+  function loadComponent() {
+    switch (section) {
+      case "home":
+        return <AdminHero />;
+      case "about":
+        return <AdminAbout />;
+      case "contact":
+        return <AdminContact />;
+      case "skills":
+        return <AdminSkills />;
+      case "projects":
+        return <AdminProjects />;
+      default:
+        return <AdminHero />;
+    }
+  }
   return (
     <div className="min-h-screen flex flex-col lg:flex-row   bg-white dark:bg-gray-900 text-gray-900 dark:text-white">
-      <NavBar />
-      <AdminHero />
+      <NavBar navigation={navigation} />
+      {loadComponent()}
     </div>
-  )
+  );
 }
 
-export default Admin
+export default Admin;
