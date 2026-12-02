@@ -1,8 +1,24 @@
+"use client"
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { GitHub, Linkedin } from "react-feather";
 import { Link as ScrollTo } from "react-scroll";
+import axios from "axios";
 export default function Hero() {
+  const [data , setData] = React.useState([])
+  const url = process.env.NEXT_PUBLIC_API_URL;
+  console.log(url + "/hero/1")
+  React.useEffect(() => {
+    axios.get(`${url}/hero`)
+    .then(res => {
+      setData(res.data)
+    })
+    .catch(err => {
+      console.log(err)
+    })
+  }, [])
+  console.log(data)
   return (
     <section id="home" className="min-h-screen flex items-center pt-20 pb-16">
       <div className="container mx-auto px-4 flex flex-col-reverse md:flex-row items-center justify-between gap-8">
